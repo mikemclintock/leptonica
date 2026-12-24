@@ -35,6 +35,7 @@
 #include <config_auto.h>
 #endif  /* HAVE_CONFIG_H */
 
+#include <limits.h>
 #include "allheaders.h"
 
 #define  BINARY_IMAGE             "test1.png"
@@ -151,6 +152,12 @@ L_REGPARAMS  *rp;
     pixaAddPix(pixa, pix4, L_INSERT);
     pixDestroy(&pix1);
     pixDestroy(&pix2);
+    pixDestroy(&pixs);
+
+        /* Extreme factor must be rejected, not overflow wd/hd */
+    pixs = pixCreate(2, 3, 8);
+    pix1 = pixExpandReplicate(pixs, INT_MAX);
+    regTestCompareValues(rp, pix1 == NULL, TRUE, 0);  /* 43 */
     pixDestroy(&pixs);
 
     if (rp->display) {

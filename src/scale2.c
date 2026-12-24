@@ -99,6 +99,7 @@
 #include <config_auto.h>
 #endif  /* HAVE_CONFIG_H */
 
+#include <limits.h>
 #include <string.h>
 #include "allheaders.h"
 
@@ -866,6 +867,9 @@ PIX       *pixd;
         return (PIX *)ERROR_PTR("depth not in {1,2,4,8,16,32}", __func__, NULL);
     if (factor <= 0)
         return (PIX *)ERROR_PTR("factor <= 0; invalid", __func__, NULL);
+    if (factor > INT_MAX / w || factor > INT_MAX / h)
+        return (PIX *)ERROR_PTR("factor too large; expanded size overflow",
+                                __func__, NULL);
     if (factor == 1)
         return pixCopy(NULL, pixs);
 
